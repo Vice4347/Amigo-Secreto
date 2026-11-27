@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1e1b4b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Amigo Secreto" />
+  <title>Amigo Secreto Familiar</title>
+  <link id="pwa-manifest" rel="manifest" href="" />
+  <link id="apple-icon" rel="apple-touch-icon" href="" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --secondary: #0f172a;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #ef4444;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --radius: 18px;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      text-align: center;
+      padding: 12px 0 20px;
+      position: relative;
+    }
+
+    header h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--secondary);
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .status-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge-save {
+      font-size: 0.78rem;
+      background: #ecfdf5;
+      color: #065f46;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      border: 1px solid #a7f3d0;
+    }
+
+    .btn-install-help {
+      font-size: 0.78rem;
+      background: #eef2ff;
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      border: 1px solid #c7d2fe;
+      cursor: pointer;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .helper-text {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--secondary);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 13px 14px;
+      font-size: 1rem;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.2s;
+      font-family: inherit;
+    }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .row-input {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .row-input input {
+      flex: 1;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 18px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.1s, background-color 0.2s, opacity 0.2s;
+      text-align: center;
+      font-family: inherit;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-primary:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--secondary);
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-danger-ghost {
+      background: transparent;
+      color: var(--danger);
+      font-size: 0.85rem;
+      padding: 8px 12px;
+    }
+
+    .btn-sm {
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      border-radius: 11px;
+    }
+
+    /* Grupos y etiquetas */
+    .group-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .group-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 1.5px solid transparent;
+    }
+
+    .group-chip button {
+      background: none;
+      border: none;
+      font-weight: 800;
+      cursor: pointer;
+      color: inherit;
+      opacity: 0.7;
+      font-size: 1rem;
+      line-height: 1;
+      padding-left: 2px;
+    }
+
+    /* Lista de participantes */
+    .participant-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .participant-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .participant-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .participant-name {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .group-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .alert-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .alert-error {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .alert-info {
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+    }
+
+    /* Pantallas de turno */
+    .turn-card {
+      text-align: center;
+      padding: 28px 20px;
+    }
+
+    .turn-counter {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .pass-prompt {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .big-person-name {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: var(--secondary);
+      margin: 8px 0 22px;
+      line-height: 1.15;
+      word-break: break-word;
+    }
+
+    .secret-box {
+      background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+      border: 2px dashed #818cf8;
+      border-radius: 18px;
+      padding: 22px 16px;
+      margin: 16px 0 22px;
+    }
+
+    .secret-label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #4338ca;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .secret-target {
+      font-size: 2.15rem;
+      font-weight: 900;
+      color: #1e1b4b;
+      margin: 8px 0;
+      word-break: break-word;
+    }
+
+    .budget-pill {
+      display: inline-block;
+      background: #ffffff;
+      color: #3730a3;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-top: 6px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .wishlist-section {
+      text-align: left;
+      margin: 20px 0;
+      background: #f8fafc;
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    /* Tablero final */
+    .wishlist-board-item {
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .wishlist-board-item:last-child {
+      border-bottom: none;
+    }
+
+    .wb-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .wb-name {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--secondary);
+    }
+
+    .wb-text {
+      font-size: 0.95rem;
+      color: var(--text);
+      white-space: pre-line;
+    }
+
+    .wb-empty {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Modal de ayuda PWA */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 20px;
+      padding: 22px;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-box h3 {
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    .modal-box ol {
+      padding-left: 20px;
+      margin: 10px 0 18px;
+      font-size: 0.93rem;
+      color: var(--text);
+    }
+
+    .modal-box li {
+      margin-bottom: 8px;
+    }
+
+    .footer-actions {
+      margin-top: auto;
+      padding: 12px 0 24px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <h1>🎁 Amigo Secreto Familiar</h1>
+      <div class="status-bar">
+        <span class="badge-save" id="save-indicator">💾 Guardado automático activo</span>
+        <button type="button" class="btn-install-help" id="btn-open-install">📲 Instalar en el celular</button>
+      </div>
+    </header>
+
+    <!-- PANTALLA 1: CONFIGURACIÓN -->
+    <main id="screen-setup">
+      <div class="card">
+        <div class="section-title">
+          <span>1. Presupuesto único global</span>
+        </div>
+        <p class="helper-text">Este monto aplicará por igual para todos los participantes y grupos familiares.</p>
+        <input type="text" id="input-budget" placeholder="Ej: $20.000" value="$20.000" />
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <span>2. Grupos familiares (Exclusiones)</span>
+        </div>
+        <p class="helper-text">Quienes estén en el <strong>mismo grupo familiar</strong> no podrán salir sorteados entre sí.</p>
+        
+        <div class="row-input">
+          <input type="text" id="input-group-name" placeholder="Ej: Casa Mamá y Papá" />
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-add-group">+ Grupo</button>
+        </div>
+
+        <div class="group-chips" id="groups-container"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <span>3. Participantes (<span id="count-participants">0</span>)</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-load-demo" style="font-size: 0.78rem; padding: 6px 10px;">Cargar ejemplo</button>
+        </div>
+        <p class="helper-text">Agrega a cada familiar y selecciona a qué grupo pertenece.</p>
+
+        <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px;">
+          <input type="text" id="input-person-name" placeholder="Nombre del familiar (Ej: Vicente)" />
+          <div class="row-input" style="margin-bottom: 0;">
+            <select id="select-person-group"></select>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-add-person" style="width: auto; white-space: nowrap;">+ Agregar</button>
+          </div>
+        </div>
+
+        <div id="setup-alert" class="alert-box alert-error hidden"></div>
+
+        <div class="participant-list" id="participants-container"></div>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="btn-start-draw" style="padding: 16px; font-size: 1.1rem;">
+        🎲 Iniciar Sorteo y Pasar el Celular
+      </button>
+    </main>
+
+    <!-- PANTALLA 2: TURNO PRIVADO (PASAR EL CELULAR) -->
+    <main id="screen-turn" class="hidden">
+      <!-- Vista A: Pantalla bloqueada para pasar el teléfono -->
+      <div id="turn-locked" class="card turn-card">
+        <div class="turn-counter" id="turn-progress-locked">Turno 1 de 6</div>
+        <p class="pass-prompt">Pásale el celular a:</p>
+        <div class="big-person-name" id="locked-person-name">VICENTE</div>
+        <p class="helper-text" style="margin-bottom: 24px;">
+          Asegúrate de que nadie más esté mirando la pantalla antes de presionar el botón.
+        </p>
+        <button type="button" class="btn btn-primary" id="btn-reveal-secret" style="padding: 18px; font-size: 1.1rem;">
+          👀 Soy <span id="btn-reveal-name">Vicente</span>, revelar mi Amigo Secreto
+        </button>
+      </div>
+
+      <!-- Vista B: Revelación + Wishlist personal -->
+      <div id="turn-revealed" class="card turn-card hidden">
+        <div class="turn-counter" id="turn-progress-revealed">Turno 1 de 6</div>
+        <p style="font-weight: 700; color: var(--text-muted);">Hola <span id="revealed-giver-name">Vicente</span>, te tocó regalarle a:</p>
+
+        <div class="secret-box">
+          <div class="secret-label">🎁 Tu Amigo Secreto es:</div>
+          <div class="secret-target" id="revealed-receiver-name">TÍA CARMEN</div>
+          <div class="budget-pill" id="revealed-budget">Presupuesto: $20.000</div>
+        </div>
+
+        <div class="wishlist-section">
+          <label for="input-my-wishlist">✍️ ¿Qué regalo te gustaría recibir a ti? (Opcional)</label>
+          <p class="helper-text" style="margin-bottom: 8px; font-size: 0.82rem;">
+            Anota 1 o 2 ideas o tallas. Esto aparecerá en el tablero final para ayudar a quien te regale a ti.
+          </p>
+          <textarea id="input-my-wishlist" rows="2" placeholder="Ej: Un libro de historia, calcetines entretenidos, chocolates... (o déjalo en blanco)"></textarea>
+        </div>
+
+        <button type="button" class="btn btn-success" id="btn-next-turn" style="padding: 18px; font-size: 1.05rem;">
+          ✅ ¡Listo! Ocultar y pasar al siguiente
+        </button>
+
+        <div style="margin-top: 14px;">
+          <button type="button" class="btn btn-danger-ghost" id="btn-prev-turn">
+            ← Volver al turno anterior (por si alguien cerró sin leer)
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- PANTALLA 3: TABLERO PÚBLICO FINAL -->
+    <main id="screen-summary" class="hidden">
+      <div class="card" style="text-align: center; background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border-color: #6ee7b7;">
+        <div style="font-size: 2.5rem; margin-bottom: 6px;">🎄🎉</div>
+        <h2 style="color: #065f46; font-size: 1.4rem; margin-bottom: 6px;">¡Sorteo Completado!</h2>
+        <p style="color: #047857; font-size: 0.95rem;">
+          Todos ya conocen a su Amigo Secreto. Aquí está la lista pública de deseos (sin revelar quién le regala a quién).
+        </p>
+        <div class="budget-pill" id="summary-budget" style="margin-top: 12px; color: #065f46;">Presupuesto: $20.000</div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <span>📋 Tablero de Wishlist Familiar</span>
+        </div>
+        <div id="wishlist-board"></div>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="btn-copy-whatsapp" style="background: #16a34a; margin-bottom: 12px;">
+        📲 Copiar lista de deseos para WhatsApp
+      </button>
+
+      <div id="copy-feedback" class="alert-box alert-info hidden" style="text-align: center;">
+        ¡Copiado al portapapeles! Ya puedes pegarlo en el grupo de WhatsApp familiar.
+      </div>
+    </main>
+
+    <div class="footer-actions">
+      <button type="button" class="btn btn-danger-ghost" id="btn-reset-all">
+        🗑️ Reiniciar todo y empezar de cero
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL INSTRUCCIONES PWA -->
+  <div id="install-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3>📲 Instalar como App en tu celular</h3>
+      <p class="helper-text">
+        Esta aplicación guarda tus datos automáticamente en la memoria de tu teléfono aunque cierres la ventana o te quedes sin internet.
+      </p>
+      <ol>
+        <li><strong>En Android (Chrome):</strong> Toca los <strong>3 puntos (⋮)</strong> arriba a la derecha y elige <em>"Agregar a pantalla de inicio"</em> o <em>"Instalar aplicación"</em>.</li>
+        <li><strong>En iPhone (Safari):</strong> Toca el ícono <strong>Compartir</strong> (cuadrado con flecha hacia arriba) y selecciona <em>"Agregar a inicio"</em>.</li>
+      </ol>
+      <button type="button" class="btn btn-primary" id="btn-close-install">Entendido</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'amigo_secreto_familiar_v2';
+
+      const GROUP_COLORS = [
+        { bg: '#e0e7ff', text: '#3730a3', border: '#c7d2fe' },
+        { bg: '#fce7f3', text: '#9d174d', border: '#fbcfe8' },
+        { bg: '#fef3c7', text: '#92400e', border: '#fde68a' },
+        { bg: '#d1fae5', text: '#065f46', border: '#a7f3d0' },
+        { bg: '#e0f2fe', text: '#075985', border: '#bae6fd' },
+        { bg: '#f3e8ff', text: '#6b21a8', border: '#e9d5ff' },
+        { bg: '#ffedd5', text: '#9a3412', border: '#fed7aa' },
+        { bg: '#ccfbf1', text: '#115e59', border: '#99f6e4' }
+      ];
+
+      let state = {
+        step: 'setup', // 'setup' | 'turn' | 'summary'
+        budget: '$20.000',
+        groups: [
+          { id: 'g1', name: 'Casa 1', colorIdx: 0 },
+          { id: 'g2', name: 'Casa 2', colorIdx: 1 }
+        ],
+        participants: [], // { id, name, groupId, wishlist }
+        assignments: [],  // [{ giverId, receiverId }]
+        currentTurnIndex: 0,
+        isRevealed: false
+      };
+
+      // --- PERSISTENCIA ---
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          const ind = document.getElementById('save-indicator');
+          if (ind) {
+            ind.textContent = '💾 Progreso guardado';
+          }
+        } catch (e) {
+          console.warn('No se pudo guardar en localStorage', e);
+        }
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              state = Object.assign(state, parsed);
+            }
+          }
+        } catch (e) {
+          console.warn('Error cargando estado guardado', e);
+        }
+      }
+
+      // --- UTILIDADES ---
+      function uid(prefix) {
+        return prefix + '_' + Math.random().toString(36).slice(2, 9);
+      }
+
+      function getGroupById(id) {
+        return state.groups.find(g => g.id === id) || { id: '', name: 'Sin grupo', colorIdx: 0 };
+      }
+
+      function getParticipantById(id) {
+        return state.participants.find(p => p.id === id);
+      }
+
+      function showSetupError(msg) {
+        const box = document.getElementById('setup-alert');
+        if (!msg) {
+          box.classList.add('hidden');
+          box.textContent = '';
+        } else {
+          box.textContent = msg;
+          box.classList.remove('hidden');
+        }
+      }
+
+      // --- ALGORITMO DE SORTEO CON EXCLUSIONES ---
+      function generateDraw(participants) {
+        const n = participants.length;
+        if (n < 3) {
+          return { ok: false, error: 'Se necesitan al menos 3 participantes para hacer el sorteo.' };
+        }
+
+        // Verificar que todos tengan grupo válido
+        const groupCounts = {};
+        for (const p of participants) {
+          if (!p.groupId || !state.groups.some(g => g.id === p.groupId)) {
+            return { ok: false, error: `Asigna un grupo familiar válido a ${p.name}.` };
+          }
+          groupCounts[p.groupId] = (groupCounts[p.groupId] || 0) + 1;
+        }
+
+        // Validación matemática: ningún grupo puede tener más de la mitad del total
+        for (const [gId, count] of Object.entries(groupCounts)) {
+          if (count > Math.floor(n / 2)) {
+            const gName = getGroupById(gId).name;
+            return {
+              ok: false,
+              error: `El grupo "${gName}" tiene ${count} personas de un total de ${n}. Para que nadie se toque entre familia directa, ningún grupo puede superar la mitad de los participantes (máximo ${Math.floor(n / 2)}). Agrega más personas de otros grupos.`
+            };
+          }
+        }
+
+        // Búsqueda aleatoria con backtracking (evitando mismo grupo y parejas recíprocas si es posible)
+        function solve(allowReciprocal) {
+          for (let attempt = 0; attempt < 400; attempt++) {
+            const givers = [...participants].sort(() => Math.random() - 0.5);
+            const usedReceivers = new Set();
+            const result = [];
+
+            function backtrack(idx) {
+              if (idx === n) return true;
+              const giver = givers[idx];
+
+              const candidates = participants
+                .filter(cand => {
+                  if (cand.id === giver.id) return false;
+                  if (cand.groupId === giver.groupId) return false;
+                  if (usedReceivers.has(cand.id)) return false;
+                  if (!allowReciprocal) {
+                    const reciprocal = result.find(r => r.giverId === cand.id && r.receiverId === giver.id);
+                    if (reciprocal) return false;
+                  }
+                  return true;
+                })
+                .sort(() => Math.random() - 0.5);
+
+              for (const cand of candidates) {
+                usedReceivers.add(cand.id);
+                result.push({ giverId: giver.id, receiverId: cand.id });
+                if (backtrack(idx + 1)) return true;
+                result.pop();
+                usedReceivers.delete(cand.id);
+              }
+              return false;
+            }
+
+            if (backtrack(0)) {
+              // Ordenar turnos aleatoriamente para que no sea predecible
+              return result.sort(() => Math.random() - 0.5);
+            }
+          }
+          return null;
+        }
+
+        const strictResult = solve(false);
+        if (strictResult) return { ok: true, assignments: strictResult };
+
+        const relaxedResult = solve(true);
+        if (relaxedResult) return { ok: true, assignments: relaxedResult };
+
+        return {
+          ok: false,
+          error: 'No se encontró una combinación válida con los grupos actuales. Revisa que haya al menos 2 grupos equilibrados.'
+        };
+      }
+
+      // --- RENDERIZADO ---
+      function render() {
+        const sSetup = document.getElementById('screen-setup');
+        const sTurn = document.getElementById('screen-turn');
+        const sSummary = document.getElementById('screen-summary');
+
+        sSetup.classList.add('hidden');
+        sTurn.classList.add('hidden');
+        sSummary.classList.add('hidden');
+
+        if (state.step === 'setup') {
+          sSetup.classList.remove('hidden');
+          renderSetup();
+        } else if (state.step === 'turn') {
+          sTurn.classList.remove('hidden');
+          renderTurn();
+        } else if (state.step === 'summary') {
+          sSummary.classList.remove('hidden');
+          renderSummary();
+        }
+      }
+
+      function renderSetup() {
+        document.getElementById('input-budget').value = state.budget;
+
+        // Render grupos
+        const groupsContainer = document.getElementById('groups-container');
+        groupsContainer.innerHTML = '';
+        state.groups.forEach(g => {
+          const color = GROUP_COLORS[g.colorIdx % GROUP_COLORS.length];
+          const chip = document.createElement('span');
+          chip.className = 'group-chip';
+          chip.style.backgroundColor = color.bg;
+          chip.style.color = color.text;
+          chip.style.borderColor = color.border;
+
+          const label = document.createElement('span');
+          label.textContent = g.name;
+          chip.appendChild(label);
+
+          if (state.groups.length > 2) {
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.textContent = '×';
+            delBtn.title = 'Eliminar grupo';
+            delBtn.onclick = () => {
+              state.groups = state.groups.filter(item => item.id !== g.id);
+              const fallbackId = state.groups[0] ? state.groups[0].id : '';
+              state.participants.forEach(p => {
+                if (p.groupId === g.id) p.groupId = fallbackId;
+              });
+              saveState();
+              renderSetup();
+            };
+            chip.appendChild(delBtn);
+          }
+
+          groupsContainer.appendChild(chip);
+        });
+
+        // Render select de grupos
+        const select = document.getElementById('select-person-group');
+        const prevVal = select.value;
+        select.innerHTML = '';
+        state.groups.forEach(g => {
+          const opt = document.createElement('option');
+          opt.value = g.id;
+          opt.textContent = g.name;
+          select.appendChild(opt);
+        });
+        if (state.groups.some(g => g.id === prevVal)) {
+          select.value = prevVal;
+        }
+
+        // Render participantes
+        document.getElementById('count-participants').textContent = state.participants.length;
+        const pContainer = document.getElementById('participants-container');
+        pContainer.innerHTML = '';
+
+        if (state.participants.length === 0) {
+          pContainer.innerHTML = '<p class="helper-text" style="text-align:center; margin: 10px 0;">Aún no has agregado participantes.</p>';
+          return;
+        }
+
+        state.participants.forEach(p => {
+          const grp = getGroupById(p.groupId);
+          const color = GROUP_COLORS[grp.colorIdx % GROUP_COLORS.length];
+
+          const row = document.createElement('div');
+          row.className = 'participant-item';
+
+          const info = document.createElement('div');
+          info.className = 'participant-info';
+
+          const nameSpan = document.createElement('span');
+          nameSpan.className = 'participant-name';
+          nameSpan.textContent = p.name;
+
+          const tag = document.createElement('span');
+          tag.className = 'group-tag';
+          tag.textContent = grp.name;
+          tag.style.backgroundColor = color.bg;
+          tag.style.color = color.text;
+
+          info.appendChild(nameSpan);
+          info.appendChild(tag);
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn btn-danger-ghost';
+          delBtn.textContent = 'Quitar';
+          delBtn.onclick = () => {
+            state.participants = state.participants.filter(item => item.id !== p.id);
+            showSetupError('');
+            saveState();
+            renderSetup();
+          };
+
+          row.appendChild(info);
+          row.appendChild(delBtn);
+          pContainer.appendChild(row);
+        });
+      }
+
+      function renderTurn() {
+        const total = state.assignments.length;
+        const idx = state.currentTurnIndex;
+        const currentPair = state.assignments[idx];
+
+        if (!currentPair) {
+          state.step = 'summary';
+          saveState();
+          render();
+          return;
+        }
+
+        const giver = getParticipantById(currentPair.giverId);
+        const receiver = getParticipantById(currentPair.receiverId);
+
+        const lockedView = document.getElementById('turn-locked');
+        const revealedView = document.getElementById('turn-revealed');
+
+        if (!state.isRevealed) {
+          lockedView.classList.remove('hidden');
+          revealedView.classList.add('hidden');
+          document.getElementById('turn-progress-locked').textContent = `Turno ${idx + 1} de ${total}`;
+          document.getElementById('locked-person-name').textContent = giver.name.toUpperCase();
+          document.getElementById('btn-reveal-name').textContent = giver.name;
+        } else {
+          lockedView.classList.add('hidden');
+          revealedView.classList.remove('hidden');
+          document.getElementById('turn-progress-revealed').textContent = `Turno ${idx + 1} de ${total}`;
+          document.getElementById('revealed-giver-name').textContent = giver.name;
+          document.getElementById('revealed-receiver-name').textContent = receiver.name.toUpperCase();
+          document.getElementById('revealed-budget').textContent = `Presupuesto: ${state.budget || 'Libre'}`;
+
+          const wishInput = document.getElementById('input-my-wishlist');
+          wishInput.value = giver.wishlist || '';
+
+          const nextBtn = document.getElementById('btn-next-turn');
+          if (idx === total - 1) {
+            nextBtn.textContent = '🎉 ¡Listo! Finalizar y ver tablero de deseos';
+          } else {
+            const nextGiver = getParticipantById(state.assignments[idx + 1].giverId);
+            nextBtn.textContent = `✅ ¡Listo! Ocultar y pasar a ${nextGiver.name}`;
+          }
+
+          const prevBtn = document.getElementById('btn-prev-turn');
+          if (idx === 0) {
+            prevBtn.classList.add('hidden');
+          } else {
+            prevBtn.classList.remove('hidden');
+          }
+        }
+      }
+
+      function renderSummary() {
+        document.getElementById('summary-budget').textContent = `Presupuesto: ${state.budget || 'Libre'}`;
+        const board = document.getElementById('wishlist-board');
+        board.innerHTML = '';
+
+        state.participants.forEach(p => {
+          const grp = getGroupById(p.groupId);
+          const color = GROUP_COLORS[grp.colorIdx % GROUP_COLORS.length];
+
+          const item = document.createElement('div');
+          item.className = 'wishlist-board-item';
+
+          const header = document.createElement('div');
+          header.className = 'wb-header';
+
+          const name = document.createElement('span');
+          name.className = 'wb-name';
+          name.textContent = p.name;
+
+          const tag = document.createElement('span');
+          tag.className = 'group-tag';
+          tag.textContent = grp.name;
+          tag.style.backgroundColor = color.bg;
+          tag.style.color = color.text;
+
+          header.appendChild(name);
+          header.appendChild(tag);
+          item.appendChild(header);
+
+          const text = document.createElement('div');
+          if (p.wishlist && p.wishlist.trim() !== '') {
+            text.className = 'wb-text';
+            text.textContent = '🎁 ' + p.wishlist.trim();
+          } else {
+            text.className = 'wb-empty';
+            text.textContent = 'Sin preferencias anotadas (sorpresa libre)';
+          }
+          item.appendChild(text);
+          board.appendChild(item);
+        });
+      }
+
+      // --- EVENTOS ---
+      document.getElementById('input-budget').addEventListener('input', (e) => {
+        state.budget = e.target.value;
+        saveState();
+      });
+
+      document.getElementById('btn-add-group').addEventListener('click', () => {
+        const input = document.getElementById('input-group-name');
+        const name = input.value.trim();
+        if (!name) return;
+        const nextColor = state.groups.length % GROUP_COLORS.length;
+        const newGroup = { id: uid('grp'), name, colorIdx: nextColor };
+        state.groups.push(newGroup);
+        input.value = '';
+        saveState();
+        renderSetup();
+        document.getElementById('select-person-group').value = newGroup.id;
+      });
+
+      document.getElementById('input-group-name').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          document.getElementById('btn-add-group').click();
+        }
+      });
+
+      function addParticipant() {
+        const input = document.getElementById('input-person-name');
+        const select = document.getElementById('select-person-group');
+        const name = input.value.trim();
+        if (!name) return;
+
+        if (state.participants.some(p => p.name.toLowerCase() === name.toLowerCase())) {
+          showSetupError(`Ya existe un participante llamado "${name}". Agrega una inicial para diferenciarlos.`);
+          return;
+        }
+
+        showSetupError('');
+        state.participants.push({
+          id: uid('per'),
+          name,
+          groupId: select.value,
+          wishlist: ''
+        });
+        input.value = '';
+        input.focus();
+        saveState();
+        renderSetup();
+      }
+
+      document.getElementById('btn-add-person').addEventListener('click', addParticipant);
+      document.getElementById('input-person-name').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addParticipant();
+        }
+      });
+
+      document.getElementById('btn-load-demo').addEventListener('click', () => {
+        state.groups = [
+          { id: 'g1', name: 'Casa Papá y Mamá', colorIdx: 0 },
+          { id: 'g2', name: 'Casa Tía Carmen', colorIdx: 1 },
+          { id: 'g3', name: 'Casa Primo Luis', colorIdx: 2 }
+        ];
+        state.participants = [
+          { id: 'p1', name: 'Vicente', groupId: 'g1', wishlist: '' },
+          { id: 'p2', name: 'Mamá', groupId: 'g1', wishlist: '' },
+          { id: 'p3', name: 'Papá', groupId: 'g1', wishlist: '' },
+          { id: 'p4', name: 'Tía Carmen', groupId: 'g2', wishlist: '' },
+          { id: 'p5', name: 'Joaquín', groupId: 'g2', wishlist: '' },
+          { id: 'p6', name: 'Primo Luis', groupId: 'g3', wishlist: '' }
+        ];
+        showSetupError('');
+        saveState();
+        renderSetup();
+      });
+
+      document.getElementById('btn-start-draw').addEventListener('click', () => {
+        state.budget = document.getElementById('input-budget').value.trim() || '$20.000';
+        const res = generateDraw(state.participants);
+        if (!res.ok) {
+          showSetupError(res.error);
+          return;
+        }
+        showSetupError('');
+        state.assignments = res.assignments;
+        state.currentTurnIndex = 0;
+        state.isRevealed = false;
+        state.step = 'turn';
+        saveState();
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('btn-reveal-secret').addEventListener('click', () => {
+        state.isRevealed = true;
+        saveState();
+        renderTurn();
+      });
+
+      document.getElementById('input-my-wishlist').addEventListener('input', (e) => {
+        const pair = state.assignments[state.currentTurnIndex];
+        if (!pair) return;
+        const giver = getParticipantById(pair.giverId);
+        if (giver) {
+          giver.wishlist = e.target.value;
+          saveState();
+        }
+      });
+
+      document.getElementById('btn-next-turn').addEventListener('click', () => {
+        const pair = state.assignments[state.currentTurnIndex];
+        if (pair) {
+          const giver = getParticipantById(pair.giverId);
+          if (giver) {
+            giver.wishlist = document.getElementById('input-my-wishlist').value.trim();
+          }
+        }
+
+        if (state.currentTurnIndex + 1 >= state.assignments.length) {
+          state.step = 'summary';
+          state.isRevealed = false;
+        } else {
+          state.currentTurnIndex += 1;
+          state.isRevealed = false;
+        }
+        saveState();
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('btn-prev-turn').addEventListener('click', () => {
+        if (state.currentTurnIndex > 0) {
+          state.currentTurnIndex -= 1;
+          state.isRevealed = false;
+          saveState();
+          renderTurn();
+        }
+      });
+
+      document.getElementById('btn-copy-whatsapp').addEventListener('click', async () => {
+        let lines = [];
+        lines.push('🎄 *AMIGO SECRETO FAMILIAR* 🎁');
+        lines.push(`💰 *Presupuesto:* ${state.budget || 'Libre'}`);
+        lines.push('');
+        lines.push('📋 *Lista de deseos de cada participante:*');
+
+        state.participants.forEach(p => {
+          const wish = p.wishlist && p.wishlist.trim() ? p.wishlist.trim() : 'Sin preferencias (sorpresa libre)';
+          lines.push(`• *${p.name}:* ${wish}`);
+        });
+
+        const text = lines.join('\n');
+        try {
+          await navigator.clipboard.writeText(text);
+          const fb = document.getElementById('copy-feedback');
+          fb.classList.remove('hidden');
+          setTimeout(() => fb.classList.add('hidden'), 4000);
+        } catch (err) {
+          alert('No se pudo copiar automáticamente. Aquí tienes el texto:\n\n' + text);
+        }
+      });
+
+      document.getElementById('btn-reset-all').addEventListener('click', () => {
+        const ok = confirm('¿Seguro que quieres borrar todos los nombres, el sorteo actual y empezar de cero?');
+        if (!ok) return;
+        localStorage.removeItem(STORAGE_KEY);
+        state = {
+          step: 'setup',
+          budget: '$20.000',
+          groups: [
+            { id: 'g1', name: 'Casa 1', colorIdx: 0 },
+            { id: 'g2', name: 'Casa 2', colorIdx: 1 }
+          ],
+          participants: [],
+          assignments: [],
+          currentTurnIndex: 0,
+          isRevealed: false
+        };
+        saveState();
+        render();
+      });
+
+      // Modal instalación
+      document.getElementById('btn-open-install').addEventListener('click', () => {
+        document.getElementById('install-modal').classList.remove('hidden');
+      });
+      document.getElementById('btn-close-install').addEventListener('click', () => {
+        document.getElementById('install-modal').classList.add('hidden');
+      });
+
+      // --- CONFIGURACIÓN DINÁMICA PWA (ICONO + MANIFEST + OFFLINE) ---
+      function initPWA() {
+        try {
+          const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#4f46e5"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="280">🎁</text></svg>`;
+          const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+          document.getElementById('apple-icon').setAttribute('href', iconUrl);
+
+          const manifest = {
+            name: 'Amigo Secreto Familiar',
+            short_name: 'Amigo Secreto',
+            start_url: '.',
+            display: 'standalone',
+            background_color: '#f8fafc',
+            theme_color: '#1e1b4b',
+            icons: [
+              {
+                src: iconUrl,
+                sizes: '512x512',
+                type: 'image/svg+xml',
+                purpose: 'any maskable'
+              }
+            ]
+          };
+          const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+          document.getElementById('pwa-manifest').setAttribute('href', URL.createObjectURL(manifestBlob));
+        } catch (e) {
+          console.warn('PWA init warning:', e);
+        }
+      }
+
+      loadState();
+      initPWA();
+      render();
+    })();
+  </script>
+</body>
+</html>
